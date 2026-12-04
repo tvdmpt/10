@@ -1,0 +1,161 @@
+@model CartViewModel
+@{
+    ViewData["Title"] = "Корзина";
+}
+
+<div class="container py-4">
+    <h1 class="mb-4">Корзина</h1>
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (!Model.Items.Any())
+    {
+        <div class="text-center py-5">
+            <div class="mb-4">
+                <i class="bi bi-cart-x" style="font-size: 4rem; color: #dee2e6;"></i>
+            </div>
+            <h4 class="text-muted">Корзина пуста</h4>
+            <p class="text-muted">Добавьте товары из каталога, чтобы оформить заказ.</p>
+            <a asp-controller="Home" asp-action="Index" class="btn btn-primary btn-lg rounded-pill px-4">
+                <i class="bi bi-arrow-left"></i> В каталог
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-sm border-0 rounded-4">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-cart mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th style="width: 80px;"></th>
+                                <th>Товар</th>
+                                <th style="width: 100px;">Цена</th>
+                                <th style="width: 150px;">Количество</th>
+                                <th style="width: 100px;">Сумма</th>
+                                <th style="width: 60px;"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.Items)
+                            {
+                                <tr>
+                                    <td>
+                                        <img src="@item.Product.ImageUrl" alt="@item.Product.Name"
+                                             class="cart-item-image"
+                                             onerror="this.src='/images/products/placeholder.svg'" />
+                                    </td>
+                                    <td>
+                                        <h6 class="mb-1">@item.Product.Name</h6>
+                                        <small class="text-muted">@item.Product.Category?.Name</small>
+                                    </td>
+                                    <td class="fw-medium">@item.Product.Price.ToString("N0") ₽</td>
+                                    <td>
+                                        <form asp-action="UpdateQuantity" method="post" class="d-flex align-items-center gap-2 quantity-form">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="cartItemId" value="@item.Id" />
+                                            <div class="input-group input-group-sm" style="width: 120px;">
+                                                <button type="button" class="btn btn-outline-secondary btn-decrease">−</button>
+                                                <input type="number" name="quantity" value="@item.Quantity"
+                                                       min="1" max="99" class="form-control text-center quantity-input" />
+                                                <button type="button" class="btn btn-outline-secondary btn-increase">+</button>
+                                            </div>
+                                        </form>
+                                    </td>
+                                    <td class="fw-bold item-total">
+                                        @((item.Product.Price * item.Quantity).ToString("N0")) ₽
+                                    </td>
+                                    <td>
+                                        <form asp-action="RemoveFromCart" method="post" class="d-inline">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="cartItemId" value="@item.Id" />
+                                            <button type="submit" class="btn btn-sm btn-outline-danger rounded-circle" title="Удалить">
+                                                <i class="bi bi-x"></i>
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mt-4">
+            <div>
+                <span class="text-muted">Всего товаров: <strong>@Model.Items.Sum(i => i.Quantity) шт.</strong></span>
+            </div>
+            <div class="text-end">
+                <div class="cart-total-label">Общая сумма</div>
+                <div class="cart-total-amount">@Model.TotalPrice.ToString("N0") ₽</div>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between mt-4">
+            <a asp-controller="Home" asp-action="Index" class="btn btn-outline-primary rounded-pill px-4">
+                <i class="bi bi-arrow-left"></i> Продолжить покупки
+            </a>
+            <a asp-controller="Order" asp-action="Checkout" class="btn btn-success btn-lg rounded-pill px-5">
+                <i class="bi bi-check2"></i> Оформить заказ
+            </a>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        document.querySelectorAll('.btn-decrease').forEach(btn => {
+            btn.addEventListener('click', function () {
+                const input = this.closest('.input-group').querySelector('.quantity-input');
+                let val = parseInt(input.value) - 1;
+                if (val < 1) val = 1;
+                input.value = val;
+                submitForm(this.closest('.quantity-form'));
+            });
+        });
+
+        document.querySelectorAll('.btn-increase').forEach(btn => {
+            btn.addEventListener('click', function () {
+                const input = this.closest('.input-group').querySelector('.quantity-input');
+                let val = parseInt(input.value) + 1;
+                if (val > 99) val = 99;
+                input.value = val;
+                submitForm(this.closest('.quantity-form'));
+            });
+        });
+
+        document.querySelectorAll('.quantity-input').forEach(input => {
+            input.addEventListener('change', function () {
+                let val = parseInt(this.value);
+                if (isNaN(val) || val < 1) val = 1;
+                if (val > 99) val = 99;
+                this.value = val;
+                submitForm(this.closest('.quantity-form'));
+            });
+        });
+
+        function submitForm(form) {
+            const formData = new FormData(form);
+            fetch(form.action, {
+                method: 'POST',
+                body: formData,
+                headers: { 'X-Requested-With': 'XMLHttpRequest' }
+            }).then(r => r.json()).then(data => {
+                if (data.success) {
+                    const row = form.closest('tr');
+                    row.querySelector('.item-total').textContent = parseFloat(data.itemTotal).toLocaleString('ru-RU') + ' ₽';
+                    document.querySelector('.cart-total-amount').textContent = parseFloat(data.cartTotal).toLocaleString('ru-RU') + ' ₽';
+                    updateCartCount();
+                }
+            });
+        }
+    </script>
+}

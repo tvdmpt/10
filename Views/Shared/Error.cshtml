@@ -1,0 +1,18 @@
+﻿@model ErrorViewModel
+@{
+    ViewData["Title"] = "Ошибка";
+}
+
+<div class="container py-5 text-center">
+    <h1 class="text-danger">Ошибка</h1>
+    <h2 class="text-muted">При обработке запроса произошла ошибка.</h2>
+
+    @if (Model.ShowRequestId)
+    {
+        <p class="mt-3">
+            <strong>Request ID:</strong> <code>@Model.RequestId</code>
+        </p>
+    }
+
+    <a asp-controller="Home" asp-action="Index" class="btn btn-primary mt-4">На главную</a>
+</div>

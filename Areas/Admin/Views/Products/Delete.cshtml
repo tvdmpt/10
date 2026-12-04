@@ -1,0 +1,28 @@
+@model Product
+@{
+    ViewData["Title"] = "Удаление товара";
+}
+
+<h1 class="mb-4">@ViewData["Title"]</h1>
+
+<div class="card border-0 shadow-sm rounded-4">
+    <div class="card-body p-4">
+        <div class="alert alert-warning">
+            Вы уверены, что хотите удалить товар <strong>@Model.Name</strong>?
+        </div>
+        <dl class="row">
+            <dt class="col-sm-3">Категория</dt>
+            <dd class="col-sm-9">@Model.Category?.Name</dd>
+            <dt class="col-sm-3">Цена</dt>
+            <dd class="col-sm-9">@Model.Price.ToString("N0") ₽</dd>
+        </dl>
+        <form asp-action="Delete" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-danger">
+                <i class="bi bi-trash"></i> Удалить
+            </button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Отмена</a>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#eceff1"/>
+  <path d="M130 90 L270 90 L280 210 L120 210 Z" fill="#78909c"/>
+  <path d="M160 90 Q200 130 240 90" fill="none" stroke="#546e7a" stroke-width="3"/>
+  <text x="200" y="250" text-anchor="middle" font-family="Arial" font-size="14" fill="#37474f" font-weight="bold">C@B:0</text>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#e8eaf6"/>
+  <rect x="120" y="80" width="160" height="120" rx="10" fill="#7986cb"/>
+  <rect x="135" y="95" width="130" height="80" rx="5" fill="#5c6bc0"/>
+  <rect x="185" y="200" width="30" height="30" rx="3" fill="#9fa8da"/>
+  <text x="200" y="255" text-anchor="middle" font-family="Arial" font-size="14" fill="#283593" font-weight="bold">>CB1C:</text>
+</svg>

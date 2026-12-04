@@ -1,0 +1,74 @@
+@model AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Панель управления";
+}
+
+<h1 class="mb-4">Панель управления</h1>
+
+<div class="row g-4">
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm rounded-4 admin-stat-card">
+            <div class="card-body text-center p-4">
+                <i class="bi bi-box fs-1 text-primary"></i>
+                <h3 class="mt-2 mb-0">@Model.ProductsCount</h3>
+                <p class="text-muted mb-0">Товаров</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm rounded-4 admin-stat-card">
+            <div class="card-body text-center p-4">
+                <i class="bi bi-tags fs-1 text-success"></i>
+                <h3 class="mt-2 mb-0">@Model.CategoriesCount</h3>
+                <p class="text-muted mb-0">Категорий</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm rounded-4 admin-stat-card">
+            <div class="card-body text-center p-4">
+                <i class="bi bi-receipt fs-1 text-warning"></i>
+                <h3 class="mt-2 mb-0">@Model.OrdersCount</h3>
+                <p class="text-muted mb-0">Заказов</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm rounded-4 admin-stat-card">
+            <div class="card-body text-center p-4">
+                <i class="bi bi-people fs-1 text-info"></i>
+                <h3 class="mt-2 mb-0">@Model.UsersCount</h3>
+                <p class="text-muted mb-0">Пользователей</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body p-4">
+                <h5>Общая выручка</h5>
+                <p class="display-6 text-primary mb-0">@Model.TotalRevenue.ToString("N0") ₽</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body p-4">
+                <h5>Быстрые действия</h5>
+                <div class="d-flex flex-wrap gap-2 mt-3">
+                    <a asp-area="Admin" asp-controller="Products" asp-action="Create" class="btn btn-primary">
+                        <i class="bi bi-plus-lg"></i> Добавить товар
+                    </a>
+                    <a asp-area="Admin" asp-controller="Categories" asp-action="Create" class="btn btn-outline-primary">
+                        <i class="bi bi-plus-lg"></i> Добавить категорию
+                    </a>
+                    <a asp-area="Admin" asp-controller="Orders" asp-action="Index" class="btn btn-outline-secondary">
+                        <i class="bi bi-list"></i> Все заказы
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

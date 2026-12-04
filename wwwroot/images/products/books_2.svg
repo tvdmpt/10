@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#e1f5fe"/>
+  <rect x="140" y="70" width="120" height="160" rx="5" fill="#29b6f6"/>
+  <text x="200" y="155" text-anchor="middle" font-family="Arial" font-size="12" fill="#fff" font-weight="bold">ASP.NET</text>
+  <text x="200" y="255" text-anchor="middle" font-family="Arial" font-size="14" fill="#0277bd" font-weight="bold">ASP.NET MVC</text>
+</svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#e8f5e9"/>
+  <path d="M160 70 L240 70 L250 120 L230 220 L170 220 L150 120 Z" fill="#66bb6a"/>
+  <text x="200" y="250" text-anchor="middle" font-family="Arial" font-size="14" fill="#2e7d32" font-weight="bold">68=AK</text>
+</svg>
